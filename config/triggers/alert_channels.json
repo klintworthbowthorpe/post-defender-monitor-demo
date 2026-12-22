@@ -1,0 +1,39 @@
+{
+  "secops_slack_critical": {
+    "name": "SecOps Critical Slack Alert",
+    "trigger_type": "slack",
+    "config": {
+      "slack_url": { "type": "environment", "value": "OZ_MONITOR_SLACK_WEBHOOK_URL" },
+      "message": { "title": "[CRITICAL] ${monitor.name} triggered", "body": "*Monitor:* ${monitor.name}\n*Tx:* `${transaction.hash}`\n*Events:*\n${events}" }
+    }
+  },
+  "secops_discord_alerts": {
+    "name": "SecOps Discord Security Channel",
+    "trigger_type": "discord",
+    "config": {
+      "discord_url": { "type": "environment", "value": "OZ_MONITOR_DISCORD_WEBHOOK_URL" },
+      "message": { "title": "[ALERT] ${monitor.name}", "body": "**Monitor:** ${monitor.name}\n**Tx:** `${transaction.hash}`\n${events}" }
+    }
+  },
+  "secops_telegram_warroom": {
+    "name": "SecOps Telegram War Room",
+    "trigger_type": "telegram",
+    "config": {
+      "token": { "type": "environment", "value": "OZ_MONITOR_TELEGRAM_BOT_TOKEN" },
+      "chat_id": "${TELEGRAM_WARROOM_CHAT_ID}",
+      "disable_web_preview": true,
+      "message": { "title": "[ALERT] ${monitor.name}", "body": "Tx: `${transaction.hash}`\n${events}" }
+    }
+  },
+  "secops_webhook_siem": {
+    "name": "Normalized SIEM / Incident Webhook",
+    "trigger_type": "webhook",
+    "config": {
+      "url": { "type": "environment", "value": "OZ_MONITOR_SIEM_WEBHOOK_URL" },
+      "method": "POST",
+      "secret": { "type": "environment", "value": "OZ_MONITOR_WEBHOOK_HMAC_SECRET" },
+      "headers": { "Content-Type": "application/json", "X-Alert-Schema-Version": "1.0" },
+      "message": { "title": "${monitor.name}", "body": "{\"schema_version\":\"1.0\",\"monitor\":\"${monitor.name}\",\"tx_hash\":\"${transaction.hash}\",\"events\":${events}}" }
+    }
+  }
+}
