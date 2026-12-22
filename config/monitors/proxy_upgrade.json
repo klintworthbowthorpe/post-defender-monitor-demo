@@ -1,0 +1,72 @@
+{
+  "name": "ERC-1967 Proxy Upgrade Watch",
+  "paused": false,
+  "networks": [
+    "ethereum_mainnet",
+    "base"
+  ],
+  "addresses": [
+    {
+      "address": "0x0000000000000000000000000000000000000000",
+      "contract_spec": [
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "implementation",
+              "type": "address"
+            }
+          ],
+          "name": "Upgraded",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": false,
+              "internalType": "address",
+              "name": "previousAdmin",
+              "type": "address"
+            },
+            {
+              "indexed": false,
+              "internalType": "address",
+              "name": "newAdmin",
+              "type": "address"
+            }
+          ],
+          "name": "AdminChanged",
+          "type": "event"
+        }
+      ]
+    }
+  ],
+  "match_conditions": {
+    "functions": [],
+    "events": [
+      {
+        "signature": "Upgraded(address)",
+        "expression": null
+      },
+      {
+        "signature": "AdminChanged(address,address)",
+        "expression": null
+      }
+    ],
+    "transactions": [
+      {
+        "status": "Success",
+        "expression": null
+      }
+    ]
+  },
+  "trigger_conditions": [],
+  "triggers": [
+    "secops_slack_critical",
+    "secops_telegram_warroom",
+    "secops_webhook_siem"
+  ]
+}
