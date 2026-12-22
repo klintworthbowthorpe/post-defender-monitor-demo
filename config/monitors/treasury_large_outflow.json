@@ -1,0 +1,61 @@
+{
+  "name": "Treasury Large Outflow (USDC)",
+  "paused": false,
+  "networks": [
+    "ethereum_mainnet",
+    "base"
+  ],
+  "addresses": [
+    {
+      "address": "0x0000000000000000000000000000000000000000",
+      "contract_spec": [
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "from",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+            },
+            {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "value",
+              "type": "uint256"
+            }
+          ],
+          "name": "Transfer",
+          "type": "event"
+        }
+      ]
+    }
+  ],
+  "match_conditions": {
+    "functions": [],
+    "events": [
+      {
+        "signature": "Transfer(address,address,uint256)",
+        "expression": "value >= 50000000000"
+      }
+    ],
+    "transactions": [
+      {
+        "status": "Success",
+        "expression": null
+      }
+    ]
+  },
+  "trigger_conditions": [],
+  "triggers": [
+    "secops_slack_critical",
+    "secops_telegram_warroom",
+    "secops_webhook_siem"
+  ]
+}
