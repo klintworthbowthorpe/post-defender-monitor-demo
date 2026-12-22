@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://klintworthbowthorpe.xyz/schemas/post-defender-alert-v1.json",
+  "title": "Normalized On-Chain Security Alert (Post-Defender Migration)",
+  "description": "Vendor-neutral incident payload emitted by OZ Monitor webhook trigger or Ponder alert worker into Slack/TG/PagerDuty/SIEM.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","alert_id","severity","category","chain_id","network","block_number","tx_hash","contract_address","monitor_name","detected_at","summary","evidence"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "alert_id": { "type": "string", "minLength": 8 },
+    "severity": { "enum": ["critical","high","medium","info"] },
+    "category": { "enum": ["treasury_outflow","privilege_change","proxy_upgrade","protocol_pause","invariant_breach","governance_execution"] },
+    "chain_id": { "type": "integer", "minimum": 1 },
+    "network": { "type": "string", "minLength": 1 },
+    "block_number": { "type": "integer", "minimum": 0 },
+    "tx_hash": { "type": "string", "pattern": "^0x[a-fA-F0-9]{64}$" },
+    "contract_address": { "type": "string", "pattern": "^0x[a-fA-F0-9]{40}$" },
+    "monitor_name": { "type": "string", "minLength": 1 },
+    "detected_at": { "type": "string", "format": "date-time" },
+    "summary": { "type": "string", "minLength": 1, "maxLength": 280 },
+    "evidence": {
+      "type": "object",
+      "required": ["event_signature","args","explorer_url"],
+      "properties": {
+        "event_signature": { "type": "string" },
+        "args": { "type": "object" },
+        "explorer_url": { "type": "string", "pattern": "^https://" },
+        "suggested_runbook": { "type": "string" }
+      }
+    }
+  }
+}
