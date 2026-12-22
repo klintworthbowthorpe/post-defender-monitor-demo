@@ -1,0 +1,11 @@
+{
+  "name": "post-defender-monitor-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Self-hosted OpenZeppelin Monitor + Ponder + Foundry invariant migration starter kit (Post-Defender SaaS sunset, 2026-07-01). Zero runtime dependencies.",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/validate-demo.mjs",
+    "validate": "node scripts/validate-demo.mjs"
+  }
+}
